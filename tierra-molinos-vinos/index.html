@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tierra de Molinos &amp; Vinos | Enoturismo y Catas en Castilla-La Mancha</title>
+    <meta name="description"
+        content="Descubre rutas por molinos históricos, visitas guiadas a bodegas locales y catas de vino manchego. Consulta disponibilidad y reserva tu experiencia enoturística." />
+
+    <!-- Tipografías Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burdeos: '#6B1D2F',
+                        burdeosDark: '#4E1321',
+                        ocre: '#D4A373',
+                        crema: '#FAF8F5',
+                        carbon: '#1E1E1E',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Datos Estructurados SEO (JSON-LD Schema.org) -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    "name": "Tierra de Molinos & Vinos",
+    "description": "Portal de enoturismo y reservas de experiencias en Castilla-La Mancha: rutas por molinos históricos, visitas a bodegas locales y catas comentadas.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Castilla-La Mancha",
+      "addressCountry": "ES"
+    },
+    "touristType": ["Enoturismo", "Turismo Cultural", "Gastronomía"]
+  }
+  </script>
+</head>
+
+<body class="bg-crema text-carbon font-sans antialiased selection:bg-burdeos selection:text-crema">
+
+    <!-- HEADER Y NAVEGACIÓN -->
+    <header class="sticky top-0 z-40 bg-crema/95 backdrop-blur border-b border-ocre/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-3 group" aria-label="Inicio Tierra de Molinos y Vinos">
+                <img src="assets/img/logo.jpeg" alt="Logotipo Tierra de Molinos y Vinos"
+                    class="h-14 w-14 object-contain rounded-lg mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
+                <div>
+                    <span class="font-serif text-xl font-bold tracking-tight text-burdeos block leading-none">Tierra de
+                        Molinos</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-carbon/70 font-semibold">&amp; Vinos · La
+                        Mancha</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#rutas" class="hover:text-burdeos transition-colors" data-i18n="nav_rutas">Rutas y Catas</a>
+                <a href="#recomendador" class="hover:text-burdeos transition-colors"
+                    data-i18n="nav_maridaje">Recomendador IA</a>
+                <a href="#bodegas" class="hover:text-burdeos transition-colors" data-i18n="nav_bodegas">Bodegas</a>
+                <a href="#contacto" class="hover:text-burdeos transition-colors" data-i18n="nav_contacto">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <label for="lang-selector" class="sr-only">Seleccionar idioma</label>
+                <select id="lang-selector" aria-label="Traductor automático de idioma"
+                    class="bg-white border border-ocre/50 text-xs font-semibold rounded-lg px-2.5 py-2 text-carbon focus:outline-none focus:ring-2 focus:ring-burdeos">
+                    <option value="es">ES 🇪🇸</option>
+                    <option value="en">EN 🇬🇧</option>
+                    <option value="fr">FR 🇫🇷</option>
+                    <option value="de">DE 🇩🇪</option>
+                </select>
+                <button onclick="openBookingModal()"
+                    class="bg-burdeos hover:bg-burdeosDark text-crema text-sm font-medium px-4 py-2.5 rounded-lg transition shadow-sm"
+                    data-i18n="btn_reservar">
+                    Reservar Plaza
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="inicio" class="relative overflow-hidden bg-carbon text-crema">
+            <img src="assets/img/hero.jpeg"
+                alt="Molinos históricos de Castilla-La Mancha al atardecer rodeados de viñedos"
+                class="absolute inset-0 w-full h-full object-cover opacity-55" />
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+                <div class="max-w-2xl">
+                    <span
+                        class="inline-block bg-carbon/60 border border-ocre text-ocre text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-5"
+                        data-i18n="hero_badge">
+                        Enoturismo en el corazón de La Mancha
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow"
+                        data-i18n="hero_title">
+                        Donde los gigantes de viento custodian cada copa.
+                    </h1>
+                    <p class="text-lg text-crema/95 mb-8 leading-relaxed drop-shadow" data-i18n="hero_subtitle">
+                        Recorre rutas históricas entre molinos centenarios, adéntrate en bodegas familiares y disfruta
+                        de catas maridadas con queso manchego artesanal.
+                    </p>
+
+                    <!-- Buscador Rápido -->
+                    <div class="bg-crema text-carbon p-3 rounded-xl shadow-xl flex flex-col sm:flex-row gap-3">
+                        <select id="hero-localidad" aria-label="Filtrar por localidad"
+                            class="flex-1 bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burdeos">
+                            <option value="todas" data-i18n="opt_all_locations">Todas las localidades</option>
+                            <option value="Campo de Criptana">Campo de Criptana</option>
+                            <option value="Consuegra">Consuegra</option>
+                            <option value="Alcázar de San Juan">Alcázar de San Juan</option>
+                            <option value="Tomelloso">Tomelloso</option>
+                        </select>
+                        <button onclick="buscarDesdeHero()"
+                            class="bg-burdeos hover:bg-burdeosDark text-crema font-medium px-6 py-2.5 rounded-lg text-sm transition"
+                            data-i18n="hero_search">
+                            Explorar Experiencias
+                        </button>
+                    </div>
+
+                    <!-- Audioguía Multiidioma con Respaldo en Español -->
+                    <div class="mt-8 bg-carbon/85 border border-ocre/50 backdrop-blur p-4 rounded-xl max-w-md">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-lg">🎧</span>
+                            <div>
+                                <p class="text-xs font-semibold text-ocre uppercase tracking-wider"
+                                    data-i18n="audio_title">Audioguía IA · ElevenLabs</p>
+                                <p class="text-xs text-crema/80" data-i18n="audio_subtitle">Narración introductoria:
+                                    Historia de los molinos y el vino</p>
+                            </div>
+                        </div>
+                        <audio id="audio-player" controls src="assets/audio/audioguia.mp3"
+                            class="w-full h-9 rounded-lg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. RUTAS Y CATAS -->
+        <section id="rutas" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burdeos mb-3" data-i18n="rutas_title">
+                        Rutas y Catas Comentadas</h2>
+                    <p class="text-carbon/75 max-w-2xl" data-i18n="rutas_subtitle">Filtra por localidad, duración o
+                        presupuesto para encontrar tu experiencia ideal en Castilla-La Mancha.</p>
+                </div>
+
+                <!-- Controles de Filtro -->
+                <div class="flex flex-wrap gap-3">
+                    <select id="filter-localidad" aria-label="Localidad"
+                        class="bg-white border border-ocre/50 rounded-lg px-3 py-2 text-sm">
+                        <option value="todas" data-i18n="filter_loc_all">Localidad: Todas</option>
+                        <option value="Campo de Criptana">Campo de Criptana</option>
+                        <option value="Consuegra">Consuegra</option>
+                        <option value="Alcázar de San Juan">Alcázar de San Juan</option>
+                        <option value="Tomelloso">Tomelloso</option>
+                    </select>
+
+                    <select id="filter-duracion" aria-label="Duración"
+                        class="bg-white border border-ocre/50 rounded-lg px-3 py-2 text-sm">
+                        <option value="todas" data-i18n="filter_dur_all">Duración: Todas</option>
+                        <option value="media" data-i18n="filter_dur_half">Media jornada (2-3h)</option>
+                        <option value="completa" data-i18n="filter_dur_full">Jornada completa (5-6h)</option>
+                    </select>
+
+                    <select id="filter-precio" aria-label="Precio máximo"
+                        class="bg-white border border-ocre/50 rounded-lg px-3 py-2 text-sm">
+                        <option value="999" data-i18n="filter_price_all">Precio: Todos</option>
+                        <option value="35" data-i18n="filter_price_35">Hasta 35 €</option>
+                        <option value="60" data-i18n="filter_price_60">Hasta 60 €</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Dinámico de Experiencias -->
+            <div id="rutas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- 3. RECOMENDADOR INTELIGENTE DE MARIDAJE -->
+        <section id="recomendador" class="py-20 bg-burdeos text-crema">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-ocre text-xs font-bold uppercase tracking-widest" data-i18n="rec_badge">Asistente
+                        de Maridaje IA</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2" data-i18n="rec_title">¿No sabes qué ruta
+                        elegir?</h2>
+                    <p class="text-crema/80 mt-2" data-i18n="rec_subtitle">Responde 3 preguntas rápidas y nuestro
+                        algoritmo sugerirá la cata perfecta para ti.</p>
+                </div>
+
+                <form id="maridaje-form"
+                    class="bg-crema text-carbon p-6 sm:p-8 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="pref-vino"
+                            class="block text-xs font-bold uppercase tracking-wider text-burdeos mb-2"
+                            data-i18n="rec_q1">1. Vino preferido</label>
+                        <select id="pref-vino"
+                            class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
+                            <option value="tinto" data-i18n="rec_wine_red">Tinto Crianza / Reserva</option>
+                            <option value="blanco" data-i18n="rec_wine_white">Blanco Airén / Verdejo fresco</option>
+                            <option value="espumoso" data-i18n="rec_wine_sparkling">Espumoso / Rosado</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="pref-tiempo"
+                            class="block text-xs font-bold uppercase tracking-wider text-burdeos mb-2"
+                            data-i18n="rec_q2">2. Tiempo disponible</label>
+                        <select id="pref-tiempo"
+                            class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
+                            <option value="media" data-i18n="rec_time_half">Escapada corta (2-3 horas)</option>
+                            <option value="completa" data-i18n="rec_time_full">Día completo con comida</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="pref-presupuesto"
+                            class="block text-xs font-bold uppercase tracking-wider text-burdeos mb-2"
+                            data-i18n="rec_q3">3. Presupuesto / persona</label>
+                        <select id="pref-presupuesto"
+                            class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2.5 text-sm">
+                            <option value="economico" data-i18n="rec_budget_low">Menos de 35 €</option>
+                            <option value="premium" data-i18n="rec_budget_high">Entre 35 € y 75 €</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3 flex justify-center pt-2">
+                        <button type="submit"
+                            class="bg-burdeos hover:bg-burdeosDark text-crema font-semibold px-8 py-3 rounded-lg transition shadow-md"
+                            data-i18n="rec_btn">
+                            Generar Recomendación Personalizada
+                        </button>
+                    </div>
+                </form>
+
+                <div id="recomendador-resultado"
+                    class="hidden mt-6 bg-white/10 border border-ocre/50 rounded-xl p-6 backdrop-blur"></div>
+            </div>
+        </section>
+
+        <!-- 4. BODEGAS ASOCIADAS -->
+        <section id="bodegas" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burdeos mb-3" data-i18n="bodegas_title">
+                    Bodegas Asociadas</h2>
+                <p class="text-carbon/75" data-i18n="bodegas_subtitle">Conoce las bodegas históricas y cuevas
+                    subterráneas donde se elaboran nuestros vinos D.O. La Mancha.</p>
+            </div>
+            <div id="bodegas-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- 5. CONTACTO Y MAPA -->
+        <section id="contacto" class="py-20 bg-white border-t border-ocre/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold text-burdeos mb-4" data-i18n="contact_title">Planifica tu
+                        visita a medida</h2>
+                    <p class="text-carbon/75 mb-6" data-i18n="contact_subtitle">¿Viajas en grupo o buscas una cata
+                        privada al atardecer? Escríbenos y nuestro equipo de enoturismo te responderá en menos de 24
+                        horas.</p>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="contact-name" class="block text-sm font-medium mb-1"
+                                data-i18n="contact_name_label">Nombre completo</label>
+                            <input type="text" id="contact-name" required
+                                class="w-full bg-crema border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-burdeos focus:outline-none"
+                                data-i18n-placeholder="contact_name_ph" placeholder="Ej. Elena Martínez" />
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-sm font-medium mb-1"
+                                data-i18n="contact_email_label">Correo electrónico</label>
+                            <input type="email" id="contact-email" required
+                                class="w-full bg-crema border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-burdeos focus:outline-none"
+                                placeholder="elena@ejemplo.com" />
+                        </div>
+                        <div>
+                            <label for="contact-msg" class="block text-sm font-medium mb-1"
+                                data-i18n="contact_msg_label">Consulta</label>
+                            <textarea id="contact-msg" rows="4" required
+                                class="w-full bg-crema border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-burdeos focus:outline-none"
+                                data-i18n-placeholder="contact_msg_ph"
+                                placeholder="Indica fechas aproximadas, alergias o intereses..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="bg-burdeos hover:bg-burdeosDark text-crema font-medium px-6 py-3 rounded-lg transition"
+                            data-i18n="contact_btn">
+                            Enviar Consulta
+                        </button>
+                        <p id="contact-feedback" class="text-sm text-green-700 font-medium hidden mt-2"
+                            data-i18n="contact_success">✓ Mensaje enviado correctamente. Te contactaremos pronto.</p>
+                    </form>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border border-ocre/40 shadow-sm min-h-[360px]">
+                    <iframe title="Mapa de ruta enoturística en Castilla-La Mancha" class="w-full h-full min-h-[360px]"
+                        loading="lazy"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.45%2C39.25%2C-3.00%2C39.50&amp;layer=mapnik&amp;marker=39.406%2C-3.124">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-carbon text-crema/80 py-12 border-t border-ocre/20">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+            <div class="flex items-center gap-3">
+                <img src="assets/img/logo.jpeg" alt="Logo pie de página"
+                    class="h-10 w-10 object-contain rounded bg-crema p-1" />
+                <div>
+                    <span class="font-serif text-lg font-bold text-crema">Tierra de Molinos &amp; Vinos</span>
+                    <p class="text-xs text-crema/60" data-i18n="footer_tagline">Proyecto Web de Enoturismo · Castilla-La
+                        Mancha (2026)</p>
+                </div>
+            </div>
+            <div class="flex gap-6 text-xs">
+                <a href="#inicio" class="hover:text-ocre" data-i18n="footer_legal">Aviso Legal</a>
+                <a href="#inicio" class="hover:text-ocre" data-i18n="footer_privacy">Política de Privacidad (RGPD)</a>
+                <a href="#inicio" class="hover:text-ocre" data-i18n="footer_responsible">Consumo Responsable</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE RESERVAS INTERACTIVO -->
+    <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        class="fixed inset-0 z-50 hidden bg-carbon/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-crema text-carbon rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeBookingModal()" aria-label="Cerrar ventana de reserva"
+                class="absolute top-4 right-4 text-carbon/60 hover:text-burdeos text-xl font-bold">&times;</button>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-burdeos mb-1" data-i18n="modal_title">
+                Reservar Experiencia</h3>
+            <p class="text-xs text-carbon/70 mb-5" data-i18n="modal_subtitle">Confirmación inmediata sin gastos de
+                cancelación hasta 24h antes.</p>
+
+            <form id="booking-form" class="space-y-4">
+                <div>
+                    <label for="booking-ruta" class="block text-xs font-bold uppercase mb-1"
+                        data-i18n="modal_exp_label">Experiencia seleccionada</label>
+                    <select id="booking-ruta"
+                        class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="booking-date" class="block text-xs font-bold uppercase mb-1"
+                            data-i18n="modal_date_label">Fecha</label>
+                        <input type="date" id="booking-date" required
+                            class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+                    </div>
+                    <div>
+                        <label for="booking-guests" class="block text-xs font-bold uppercase mb-1"
+                            data-i18n="modal_guests_label">Personas</label>
+                        <input type="number" id="booking-guests" min="1" max="15" value="2" required
+                            class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+                    </div>
+                </div>
+                <div>
+                    <label for="booking-name" class="block text-xs font-bold uppercase mb-1"
+                        data-i18n="modal_holder_label">Titular de la reserva</label>
+                    <input type="text" id="booking-name" required data-i18n-placeholder="modal_holder_ph"
+                        placeholder="Nombre y apellidos"
+                        class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+                </div>
+                <div class="bg-ocre/20 border border-ocre/40 rounded-lg p-3 flex justify-between items-center">
+                    <span class="text-sm font-medium" data-i18n="modal_total_label">Total estimado:</span>
+                    <span id="booking-total" class="font-serif text-xl font-bold text-burdeos">56 €</span>
+                </div>
+                <button type="submit"
+                    class="w-full bg-burdeos hover:bg-burdeosDark text-crema font-semibold py-3 rounded-lg transition"
+                    data-i18n="modal_confirm_btn">
+                    Confirmar Reserva
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WIDGET FLOTANTE: SUMILLER VIRTUAL IA 24/7 -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <div id="chatbot-window"
+            class="hidden mb-3 w-80 sm:w-96 bg-crema border border-ocre/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-burdeos text-crema px-4 py-3 flex justify-between items-center">
+                <div>
+                    <p class="font-serif font-bold text-sm" data-i18n="chat_header_title">Sumiller &amp; Guía IA 24/7
+                    </p>
+                    <p class="text-[11px] text-ocre" data-i18n="chat_header_sub">Conectado a datos reales de bodegas</p>
+                </div>
+                <button onclick="toggleChatbot()" aria-label="Cerrar chat del sumiller"
+                    class="text-crema/80 hover:text-white text-lg">&times;</button>
+            </div>
+
+            <div id="chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-sm bg-white">
+                <div id="chat-welcome" class="bg-crema border border-ocre/30 rounded-xl p-3 text-carbon"
+                    data-i18n="chat_welcome">
+                    ¡Hola! Soy tu sumiller virtual de Tierra de Molinos &amp; Vinos. Pregúntame por precios, horarios,
+                    alérgenos o qué vino marida mejor con queso manchego.
+                </div>
+            </div>
+
+            <form id="chat-form" class="p-2.5 bg-crema border-t border-ocre/30 flex gap-2">
+                <input type="text" id="chat-input" aria-label="Escribe tu consulta al sumiller"
+                    data-i18n-placeholder="chat_input_ph" placeholder="Ej. ¿Tenéis opciones sin gluten?"
+                    class="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-burdeos" />
+                <button type="submit"
+                    class="bg-burdeos text-crema px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-burdeosDark"
+                    data-i18n="chat_send_btn">Enviar</button>
+            </form>
+        </div>
+
+        <button onclick="toggleChatbot()" aria-label="Abrir asistente virtual Sumiller IA"
+            class="ml-auto flex items-center gap-2 bg-burdeos hover:bg-burdeosDark text-crema px-4 py-3 rounded-full shadow-xl border border-ocre/40 transition transform hover:scale-105">
+            <span class="text-lg">🍷</span>
+            <span class="text-sm font-semibold" data-i18n="chat_fab_label">Sumiller IA</span>
+        </button>
+    </div>
+
+    <!-- Scripts externos separados -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
