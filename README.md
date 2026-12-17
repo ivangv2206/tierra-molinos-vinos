@@ -1,7 +1,8 @@
 # 🍷 Tierra de Molinos & Vinos · Portal de Enoturismo
+
 ## 🌐 Demo en vivo
 
-👉 **[Visitar web publicada: Tierra de Molinos & Vinos](https://tierra-molinos-vinos.netlify.app/)**
+👉 <a href="https://tierra-molinos-vinos.netlify.app/" target="_blank" rel="noopener noreferrer"><strong>Visitar web publicada: Tierra de Molinos &amp; Vinos</strong></a>
 
 Plataforma web interactiva de enoturismo y reservas en Castilla-La Mancha. Permite explorar rutas históricas entre molinos de viento, filtrar catas comentadas en bodegas D.O. La Mancha, recibir recomendaciones personalizadas de maridaje, escuchar una audioguía multiidioma y realizar reservas en línea.
 
